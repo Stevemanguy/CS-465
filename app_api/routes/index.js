@@ -5,10 +5,13 @@ const tripsController = require('../controllers/trips');
 
 router
   .route('/trips')
-  .get(tripsController.tripsList);
+  .get(tripsController.tripsList)
+  .post(tripsController.tripsAddOne);
 
 router
   .route('/trips/:tripCode')
-  .get(tripsController.tripsFindByCode);
+  .get(tripsController.tripsFindByCode)
+  .put(tripsController.tripsUpdateOne)
+  .delete(tripsController.tripsDeleteOne);
 
 module.exports = router;
