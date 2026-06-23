@@ -79,6 +79,32 @@ export class EditTrip implements OnInit {
       }
     });
   }
+  
+  deleteTrip(): void {
+    const tripCode = this.tripForm.controls.code.value;
+
+    if (!tripCode) {
+      return;
+    }
+
+    const confirmed = window.confirm(
+      `Are you sure you want to delete ${tripCode}?`
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    this.tripData.deleteTrip(tripCode).subscribe({
+      next: () => {
+        this.router.navigate(['/']);
+      },
+      error: (error) => {
+        console.error('Unable to delete trip:', error);
+      }
+    });
+  }
+
 
   cancel(): void {
     this.router.navigate(['/']);

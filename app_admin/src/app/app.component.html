@@ -1,1 +1,24 @@
+<nav class="navbar navbar-dark bg-dark px-3">
+  <a class="navbar-brand" routerLink="/">Travlr Admin</a>
+
+  <div class="ms-auto">
+    <a
+      *ngIf="!isLoggedIn()"
+      class="btn btn-outline-light"
+      routerLink="/login"
+    >
+      Login
+    </a>
+
+    <button
+      *ngIf="isLoggedIn()"
+      class="btn btn-outline-light"
+      type="button"
+      (click)="logout()"
+    >
+      Logout
+    </button>
+  </div>
+</nav>
+
 <router-outlet></router-outlet>

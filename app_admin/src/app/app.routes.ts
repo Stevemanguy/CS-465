@@ -1,7 +1,10 @@
 import { Routes } from '@angular/router';
+
 import { TripListing } from './trip-listing/trip-listing';
 import { AddTrip } from './add-trip/add-trip';
 import { EditTrip } from './edit-trip/edit-trip';
+import { Login } from './login/login';
+import { authGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
   {
@@ -9,15 +12,22 @@ export const routes: Routes = [
     component: TripListing
   },
   {
+    path: 'login',
+    component: Login
+  },
+  {
     path: 'add',
-    component: AddTrip
+    component: AddTrip,
+    canActivate: [authGuard]
   },
   {
     path: 'edit/:tripCode',
-    component: EditTrip
+    component: EditTrip,
+    canActivate: [authGuard]
   },
   {
     path: '**',
     redirectTo: ''
   }
 ];
+
