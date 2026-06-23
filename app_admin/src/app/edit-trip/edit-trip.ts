@@ -9,6 +9,7 @@ import { Trip } from '../models/trip';
 import { TripData } from '../services/trip-data';
 
 @Component({
+ standalone: true,
   selector: 'app-edit-trip',
   imports: [ReactiveFormsModule],
   templateUrl: './edit-trip.html',

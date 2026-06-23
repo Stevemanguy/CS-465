@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { Trip } from '../models/trip';
 
 @Component({
+ standalone: true,
   selector: 'app-trip-card',
   imports: [CommonModule, RouterLink],
   templateUrl: './trip-card.html',
