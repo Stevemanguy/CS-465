@@ -21,10 +21,13 @@
     <p class="card-text" [innerHTML]="trip.description"></p>
 
     <a
-      [routerLink]="['/edit', trip.code]"
-      class="btn btn-primary mt-auto"
-    >
-      Edit Trip
-    </a>
+	*ngIf="isLoggedIn()"
+	[routerLink]="['/edit', trip.code]"
+	class="btn btn-primary mt-auto"
+
+	>
+
+	Edit Trip </a>
+
   </div>
 </div>

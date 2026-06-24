@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { TripCard } from '../trip-card/trip-card';
 import { Trip } from '../models/trip';
 import { TripData } from '../services/trip-data';
+import { AuthenticationService } from '../services/authentication';
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -16,6 +17,8 @@ export class TripListing implements OnInit {
   trips = signal<Trip[]>([]);
 
   private tripData = inject(TripData);
+  private authService = inject(AuthenticationService);
+
 
   ngOnInit(): void {
     this.tripData.getTrips().subscribe({
@@ -26,5 +29,8 @@ export class TripListing implements OnInit {
         console.error('Unable to retrieve trips:', error);
       }
     });
+  }
+  isLoggedIn(): boolean {
+    return this.authService.isLoggedIn();
   }
 }
